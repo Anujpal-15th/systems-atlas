@@ -107,7 +107,7 @@ function renderNav() {
   $('#course').innerHTML = `<div class="rail">${C.modules.map(m => `<a href="#/${esc(m.lessons[0].slug)}/1" title="${esc(pad(m.num) + '. ' + m.title)}" data-mc="${(m.num - 1) % 11}"${m.id === openId ? ' aria-current="true"' : ''}>${icon('folder')}<span class="sr">${esc(m.title)}</span></a>`).join('')}</div>` + C.modules.map(m => {
     const d = m.lessons.filter(l => done.has(l.slug)).length;
     const open = m.id === openId2;
-    return `<details data-m="${esc(m.id)}" data-mc="${(m.num - 1) % 11}"${open ? ' open' : ''}><summary>${icon('chevron', 'chev')}${icon('folder', 'fold')}<span class="mt">${pad(m.num)}. ${esc(m.title)}</span><small>${d}/${m.lessons.length}</small></summary><ul>${m.lessons.map(l =>
+    return `<details data-m="${esc(m.id)}" data-mc="${(m.num - 1) % 11}"${open ? ' open' : ''}><summary>${icon('chevron', 'chev')}${icon('folder', 'fold')}<span class="mt">${pad(m.num)}. ${esc(m.title)}</span><small title="${d} of ${m.lessons.length} lessons completed">${d} of ${m.lessons.length}</small></summary><ul>${m.lessons.map(l =>
       `<li><a href="#/${esc(l.slug)}/1"${l.slug === cur.slug ? ' aria-current="page"' : ''}>${icon(done.has(l.slug) ? 'check' : 'doc', done.has(l.slug) ? 'ok' : '')}<span>${esc(l.title)}</span>${l.isNew ? '<em class="new">new</em>' : ''}${done.has(l.slug) ? '<span class="sr"> (completed)</span>' : ''}</a></li>`).join('')}</ul></details>`;
   }).join('');
   $('#course').querySelectorAll('details').forEach(el => el.addEventListener('toggle', () => {
@@ -127,13 +127,13 @@ function showHome() {
   $('#main').innerHTML = `<section class="card hero">
     <p class="eyebrow">${icon('spark')} Interactive system design course</p>
     <h1>Watch requests move.<br>Learn how systems scale.</h1>
-    <p class="sub">${lessons.length} step-by-step lessons with animated diagrams, from one page load to payments, ride sharing and a Dynamo-style key-value store. Every lesson ends with a quiz; case studies come with a design lab.</p>
+    <p class="sub">${lessons.length} step-by-step lessons with animated diagrams, from one page load to payments, ride sharing and a Dynamo-style key-value store. Every lesson includes a quiz; case studies come with a design lab.</p>
     <div class="hero-cta"><a class="btn primary" href="#/${esc(lastL.slug)}/${(done.size || store.get('last', null)) ? last.step + 1 : 1}">${done.size || store.get('last', null) ? 'Continue: ' + esc(lastL.title) : 'Start the course'} ${icon('arrowR')}</a><a class="btn" href="#/practice">${icon('target')} Practice</a><a class="btn" href="#/lab">${icon('flask')} Design Lab</a></div>
     <div class="stats"><div><b>${lessons.length}</b><span>lessons</span></div><div><b>${C.modules.length}</b><span>modules</span></div><div><b>${lessons.reduce((s, l) => s + l.steps.length, 0)}</b><span>animated steps</span></div><div><b>${lessons.reduce((s, l) => s + l.quiz.length, 0)}</b><span>quiz questions</span></div><div><b>${done.size}</b><span>completed</span></div></div>
   </section>
   <section class="modgrid" aria-label="Modules">${C.modules.map(m => {
     const d = m.lessons.filter(l => done.has(l.slug)).length;
-    return `<article class="card mod" data-mc="${(m.num - 1) % 11}"><header>${icon('folder', 'fold')}<div><p class="eyebrow">Module ${pad(m.num)}</p><h2>${esc(m.title)}</h2></div><span class="pct">${d}/${m.lessons.length}</span></header>
+    return `<article class="card mod" data-mc="${(m.num - 1) % 11}"><header>${icon('folder', 'fold')}<div><p class="eyebrow">Module ${pad(m.num)}</p><h2>${esc(m.title)}</h2></div><span class="pct">${d} of ${m.lessons.length} completed</span></header>
       <div class="bar"><i data-w="${m.lessons.length ? d / m.lessons.length * 100 : 0}"></i></div>
       <ol>${m.lessons.map(l => `<li><a href="#/${esc(l.slug)}/1">${icon(done.has(l.slug) ? 'check' : 'doc', done.has(l.slug) ? 'ok' : '')}<span>${esc(l.title)}</span>${l.isNew ? '<em class="new">new</em>' : ''}</a></li>`).join('')}</ol></article>`;
   }).join('')}</section>
