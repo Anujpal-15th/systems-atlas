@@ -23,3 +23,4 @@ node scripts/serve.mjs   # http://127.0.0.1:5180
 - `docs/ARCHITECTURE.md`: how the app works
 - `docs/memory.md`: project log and decisions
 - `docs/conversation.md`: record of the agents that researched, wrote and reviewed the content
+- `HANDOFF.md`: start here to pick the project up
